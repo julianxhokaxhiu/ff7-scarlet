@@ -602,11 +602,19 @@ namespace FF7Scarlet.SceneEditor
                     //model ID
                     if (DataManager.BattleLgp != null)
                     {
-                        comboBoxEnemyModelID.SelectedIndex = enemy.ModelID;
-                        if (enemyModelPreviewControl.Loaded) //don't load the model if control isn't visible
+                        if (enemy.ModelID < comboBoxEnemyModelID.Items.Count)
                         {
-                            enemyModelPreviewControl.LoadModel(enemy.ModelID);
-                            enemyModelPreviewControl.SetAnimation(0);
+                            comboBoxEnemyModelID.SelectedIndex = enemy.ModelID;
+                            if (enemyModelPreviewControl.Loaded) //don't load the model if control isn't visible
+                            {
+                                enemyModelPreviewControl.LoadModel(enemy.ModelID);
+                                enemyModelPreviewControl.SetAnimation(0);
+                            }
+                        }
+                        else
+                        {
+                            MessageDialog.ShowWarning("Enemy model was unrecognized! It may be a custom model.");
+                            comboBoxEnemyModelID.SelectedIndex = -1;
                         }
                     }
                     else
@@ -1689,7 +1697,8 @@ namespace FF7Scarlet.SceneEditor
         {
             //this one runs when battle.lgp is loaded
             if (!loading && SelectedScene != null && SelectedEnemy != null
-                && DataManager.BattleLgpPathExists && DataManager.BattleLgp != null)
+                && DataManager.BattleLgpPathExists && DataManager.BattleLgp != null &&
+                comboBoxEnemyModelID.SelectedIndex >= 0)
             {
                 ushort newID = (ushort)comboBoxEnemyModelID.SelectedIndex, oldID = SelectedEnemy.ModelID;
                 if (newID >= 0 && newID < DataManager.BattleLgp.Models.Length)

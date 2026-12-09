@@ -485,7 +485,7 @@ namespace FF7Scarlet.SceneEditor
             // numericEnemyLevel
             // 
             numericEnemyLevel.Location = new Point(6, 39);
-            numericEnemyLevel.Maximum = new decimal(new int[] { 99, 0, 0, 0 });
+            numericEnemyLevel.Maximum = new decimal(new int[] { 255, 0, 0, 0 });
             numericEnemyLevel.Name = "numericEnemyLevel";
             numericEnemyLevel.Size = new Size(55, 23);
             numericEnemyLevel.TabIndex = 14;
